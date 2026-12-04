@@ -1,0 +1,185 @@
+/* Program monitor: the picture well, mini scrubber and transport. */
+
+.mon { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+
+.mon-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background:
+    radial-gradient(120% 90% at 50% 40%, #141415 0%, #0b0b0c 70%),
+    var(--ink-0);
+  overflow: hidden;
+}
+.mon-stage:fullscreen { background: #000; }
+.mon-meta {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 3;
+}
+.mon-meta .num { font-size: 9.5px; color: var(--tape-4); margin-left: auto; letter-spacing: 0.02em; }
+.mon-stage:fullscreen .mon-meta { display: none; }
+
+.mon-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background: #000;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 18px 60px rgba(0, 0, 0, 0.55);
+  transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out);
+  isolation: isolate;
+}
+.mon.no-anim .mon-frame { transition: none; }
+
+/* registration marks just outside the gate */
+.mon-marks { position: absolute; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out); }
+.mon.no-anim .mon-marks { transition: none; }
+.mon-marks i { position: absolute; width: 9px; height: 9px; border: 0 solid var(--ink-6); }
+.mon-marks i:nth-child(1) { left: -7px; top: -7px; border-left-width: 1px; border-top-width: 1px; }
+.mon-marks i:nth-child(2) { right: -7px; top: -7px; border-right-width: 1px; border-top-width: 1px; }
+.mon-marks i:nth-child(3) { left: -7px; bottom: -7px; border-left-width: 1px; border-bottom-width: 1px; }
+.mon-marks i:nth-child(4) { right: -7px; bottom: -7px; border-right-width: 1px; border-bottom-width: 1px; }
+.mon-stage:fullscreen .mon-marks { display: none; }
+
+.mon-layers { position: absolute; inset: 0; }
+.lyr { position: absolute; inset: 0; overflow: hidden; opacity: 0; will-change: opacity, transform; background: #000; }
+.lyr-zoom { position: absolute; inset: 0; will-change: transform; }
+.lyr-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; }
+.lyr-media[hidden] { display: none; }
+.lyr-blur {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  /* export: gblur σ=5 on a 1/6-size copy (≈3–5 % of the frame width), then brightness −0.16, saturation 0.85 */
+  filter: blur(calc(var(--fw, 640px) * 0.035)) brightness(0.7) saturate(0.85);
+  display: none;
+}
+.lyr.contain .lyr-blur { display: block; }
+.lyr.contain .lyr-media { object-fit: contain; }
+.lyr-vig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse 78% 78% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.82) 118%);
+}
+.mon-wash { position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 20; }
+.mon-text { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+.mon-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px) 0 0 / 100% 12.5%,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px) 0 0 / 6.25% 100%,
+    #0d0d0e;
+  color: var(--tape-3);
+  cursor: default;
+}
+.mon-empty[hidden] { display: none; }
+.mon-empty-in { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 20px; }
+.mon-empty svg { color: var(--ink-6); }
+.mon-empty b { font: 660 15px/1.2 var(--ui); font-stretch: 86%; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tape-2); }
+.mon-empty span { font-size: 12.5px; max-width: 30ch; }
+
+.mon-osd {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.mon-osd.flash { animation: osd 0.5s ease-out; }
+@keyframes osd { 0% { opacity: 0.9; scale: 0.8; } 100% { opacity: 0; scale: 1.25; } }
+
+/* ── mini scrubber ────────────────────────────────────────── */
+.mon-scrub {
+  position: relative;
+  height: 18px;
+  padding: 7px 12px 6px;
+  background: var(--ink-2);
+  cursor: pointer;
+  flex: none;
+  touch-action: none;
+}
+.mon-scrub-rail { position: relative; height: 5px; border-radius: 2px; background: var(--ink-4); overflow: hidden; }
+.mon-scrub-seg { position: absolute; top: 0; bottom: 0; background: var(--ink-6); box-shadow: inset -1px 0 0 var(--ink-2); }
+.mon-scrub-seg:nth-child(even) { background: #3d3d42; }
+.mon-scrub-seg.sel { background: rgba(242, 194, 48, 0.55); }
+.mon-scrub-head {
+  position: absolute;
+  top: 3px;
+  width: 3px;
+  height: 13px;
+  margin-left: -1.5px;
+  border-radius: 1.5px;
+  background: var(--pencil);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  left: 12px;
+  will-change: transform;
+}
+
+/* ── transport ────────────────────────────────────────────── */
+.mon-transport {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 10px 2px 14px;
+  background: var(--ink-2);
+  flex: none;
+}
+.mon-tc { display: flex; align-items: baseline; gap: 8px; min-width: 0; white-space: nowrap; }
+.mon-tc .now { font-size: 19px; font-weight: 520; color: var(--tape); letter-spacing: 0.01em; }
+.mon-tc .total { font-size: 10.5px; color: var(--tape-3); }
+.mon-controls { display: flex; align-items: center; gap: 2px; }
+.mon-controls .btn { width: 30px; height: 30px; }
+.mon-play {
+  width: 38px !important;
+  height: 38px !important;
+  margin: 0 6px;
+  border-radius: 50% !important;
+  background: var(--tape) !important;
+  color: #121212 !important;
+  box-shadow: none !important;
+}
+.mon-play:hover { background: #fff !important; }
+.mon-play:active { transform: scale(0.95); }
+.mon-right { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+.mon-rate {
+  min-width: 34px;
+  margin-right: 6px;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: var(--pencil-wash);
+  color: var(--pencil);
+  font-size: 10.5px;
+  font-weight: 640;
+  text-align: center;
+  visibility: hidden;
+}
+.mon-rate.on { visibility: visible; }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cutting Room</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/martian-mono-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/bin.css">
+  <link rel="stylesheet" href="css/monitor.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/inspector.css">
+  <link rel="stylesheet" href="css/agent.css">
+</head>
+<body>
+  <div id="app" class="app" data-boot="loading">
+    <header id="topbar" class="topbar"></header>
+    <aside id="left" class="panel left"></aside>
+    <main id="monitor" class="panel monitor"></main>
+    <section id="timeline" class="panel timeline"></section>
+    <aside id="agent" class="panel agent"></aside>
+  </div>
+  <div id="overlays"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- colour-matrix filters for looks/adjust are generated at runtime into this sheet -->
+  <svg id="fx-defs" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+    <defs id="fx-defs-root"></defs>
+  </svg>
+
+  <noscript>Cutting Room needs JavaScript.</noscript>
+  <script type="module" src="js/main.mjs"></script>
+</body>
+</html>

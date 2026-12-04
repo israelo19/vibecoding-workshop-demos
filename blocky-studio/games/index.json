@@ -1,0 +1,73 @@
+[
+  {
+    "id": "first-steps",
+    "title": "First Steps",
+    "blurb": "Hop, ride, bounce and slide through every trick in the toy box.",
+    "file": "first-steps.lua",
+    "color": "#C8452F",
+    "emblem": "flag",
+    "difficulty": 1,
+    "author": "Pegtown"
+  },
+  {
+    "id": "lava-loft",
+    "title": "Lava Loft",
+    "blurb": "The attic floor is lava! Hop the furniture to the toy chest before it rises.",
+    "file": "lava-loft.lua",
+    "color": "#E2A72E",
+    "emblem": "fire",
+    "difficulty": 2,
+    "author": "Pegtown"
+  },
+  {
+    "id": "coin-carnival",
+    "title": "Coin Carnival",
+    "blurb": "90 seconds, five fairground rides, one golden bonus round. How many coins can you grab?",
+    "file": "coin-carnival.lua",
+    "color": "#E2A72E",
+    "emblem": "coin",
+    "difficulty": 2,
+    "author": "Pegtown"
+  },
+  {
+    "id": "moonlight-tower",
+    "title": "Moonlight Tower",
+    "blurb": "Spiral up a moonlit toy tower, find eight moon gems and light the great lantern.",
+    "file": "moonlight-tower.lua",
+    "color": "#7A4B7A",
+    "emblem": "lightbulb",
+    "difficulty": 2,
+    "author": "Pegtown"
+  },
+  {
+    "id": "rocket-rally",
+    "title": "Rocket Rally",
+    "blurb": "Float across asteroids, comets and space jellies to fuel your rocket home.",
+    "file": "rocket-rally.lua",
+    "color": "#7A4B7A",
+    "emblem": "star",
+    "difficulty": 2,
+    "author": "Pegtown"
+  },
+  {
+    "id": "colour-scramble",
+    "title": "Colour Scramble",
+    "blurb": "A colour is called, then the rest of the floor drops away. Survive ten rounds!",
+    "file": "colour-scramble.lua",
+    "color": "#5BA7C9",
+    "emblem": "paint",
+    "difficulty": 2,
+    "author": "Pegtown"
+  },
+  {
+    "id": "blank",
+    "title": "Blank Template",
+    "blurb": "A floor, a few steps and a goal. Start here to make your own.",
+    "file": "blank.lua",
+    "color": "#E0BF8E",
+    "emblem": "block",
+    "difficulty": 1,
+    "author": "Pegtown",
+    "hidden": true
+  }
+]

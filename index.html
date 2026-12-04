@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You asked for it</title>
+<style>
+  @font-face { font-family: 'Bricolage'; src: url(showcase/fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2-variations'); font-weight: 200 800; font-display: block; }
+  @font-face { font-family: 'Fraunces'; src: url(showcase/fonts/fraunces-latin-full-italic.woff2) format('woff2-variations'); font-weight: 100 900; font-style: italic; font-display: block; }
+
+  :root { --ink: #16130F; --wall: #EFEAE0; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--ink); color: var(--ink); font: 500 17px/1.4 'Bricolage', system-ui, sans-serif; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+
+  header { flex: none; display: flex; align-items: baseline; gap: 28px; padding: 18px 34px 16px; background: var(--wall); }
+  header h1 { margin: 0; font-size: clamp(20px, 1.9vw, 30px); font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  header p { margin: 0; font-size: clamp(15px, 1.25vw, 19px); max-width: 70ch; }
+  header p q { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.12em; quotes: '\201C' '\201D'; }
+  header .count { margin-left: auto; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* Four answers from the sign-up form, four things built from them. Each band takes its project's colours. */
+  main { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 3px; }
+  .band { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) clamp(240px, 30vw, 520px); align-items: center; gap: 34px; padding: 0 0 0 34px; background: var(--bg); color: var(--fg); overflow: hidden; transition: grid-template-columns 0.35s ease; }
+  .wish { margin: 0; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 400; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-size: clamp(26px, 3.5vw, 60px); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+  .wish::before { content: '\201C'; margin-left: -0.42em; }
+  .wish::after { content: '\201D'; }
+  .made { display: grid; gap: 6px; }
+  .made h2 { margin: 0; font-size: clamp(24px, 2.7vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .made p { margin: 0; font-size: clamp(14px, 1.2vw, 19px); max-width: 34ch; opacity: 0.9; }
+  .open { justify-self: start; margin-top: 8px; padding: 9px 18px 10px; font-weight: 700; background: var(--fg); color: var(--bg); border-radius: 999px; }
+  .shot { align-self: stretch; position: relative; background: color-mix(in srgb, var(--fg) 14%, var(--bg)); }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; transition: transform 0.5s ease; }
+  .band:hover .shot img, .band:focus-visible .shot img { transform: scale(1.05); }
+  .band:hover .open, .band:focus-visible .open { background: var(--accent); color: var(--accent-ink); }
+  .band:focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
+  .band .note { position: absolute; left: 34px; bottom: 10px; font-size: 13px; font-weight: 600; opacity: 0.75; }
+  .band .note[hidden] { display: none; }
+
+  .b-city   { --bg: #2757C9; --fg: #F6EFE2; --accent: #F7C531; --accent-ink: #16130F; }
+  .b-blocks { --bg: #E2A72E; --fg: #2B2A33; --accent: #C8452F; --accent-ink: #F5EBD7; }
+  .b-video  { --bg: #1B1C1F; --fg: #F1EEE6; --accent: #F2C230; --accent-ink: #16130F; }
+  .b-recipe { --bg: #E0432B; --fg: #FBF8EF; --accent: #22314A; --accent-ink: #FBF8EF; }
+
+  @media (max-width: 900px) {
+    body { height: auto; }
+    header { flex-wrap: wrap; gap: 8px 20px; }
+    main { display: block; }
+    .band { grid-template-columns: 1fr; gap: 14px; padding: 28px 24px 0; margin-bottom: 3px; }
+    .shot { height: 200px; margin: 6px -24px 0; }
+    .band .note { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>You asked for it</h1>
+  <p>On the sign-up form we asked <q>What's something crazy you've seen and wanted to build?</q> Four of your answers, built this morning.</p>
+  <span class="count" id="count"></span>
+</header>
+<main>
+  <a class="band b-city" href="open-world-game/">
+    <p class="wish">GTA 6</p>
+    <div class="made"><h2>Marlow Bay</h2><p>An open-world port city to walk, drive and hustle through, with your own character.</p><span class="open">Play Marlow Bay</span></div>
+    <div class="shot"><img src="showcase/shots/marlow-bay.png" alt="" onerror="this.remove()"></div>
+  </a>
+  <a class="band b-blocks" href="blocky-studio/">
+    <p class="wish">I want to vibe code Roblox games</p>
+    <div class="made"><h2>Pegtown</h2><p>Blocky games starring wooden peg dolls. Play them, then script your own in Lua.</p><span class="open">Play Pegtown</span></div>
+    <div class="shot"><img src="showcase/shots/pegtown.png" alt="" onerror="this.remove()"></div>
+  </a>
+  <a class="band b-video" href="http://localhost:4104/" id="video-link">
+    <p class="wish">An agentic video editing harness</p>
+    <div class="made"><h2>Cutting Room</h2><p>Drop in clips. An AI editor watches them and cuts the video while you direct.</p><span class="open">Open Cutting Room</span></div>
+    <div class="shot"><img src="showcase/shots/cutting-room.png" alt="" onerror="this.remove()"></div>
+    <span class="note" id="video-note" hidden>Not running yet. In the project folder run: npm start</span>
+  </a>
+  <a class="band b-recipe" href="recipe-book/">
+    <p class="wish">A recipe book for family recipes, to share and plan my meals</p>
+    <div class="made"><h2>Passed Down</h2><p>The recipes your family hands down, and who they came from.</p><span class="open">Open Passed Down</span></div>
+    <div class="shot"><img src="showcase/shots/passed-down.png" alt="" onerror="this.remove()"></div>
+  </a>
+</main>
+<script>
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const link = document.getElementById('video-link');
+  const note = document.getElementById('video-note');
+  if (local) {
+    // The video editor runs its own small server; say so plainly if it isn't up.
+    fetch('http://localhost:4104/api/agent/status', { mode: 'no-cors' }).catch(() => {
+      note.hidden = false;
+    });
+  } else {
+    // On the public site there is no server (the real editor needs ffmpeg and a Claude login),
+    // so Cutting Room opens in its built-in scripted demo.
+    link.href = 'video-editor/public/';
+    link.querySelector('.open').textContent = 'Try the Cutting Room demo';
+    note.textContent = 'Scripted demo. The real AI editor runs on your own machine.';
+    note.hidden = false;
+  }
+</script>
+</body>
+</html>

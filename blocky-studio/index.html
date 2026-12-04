@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pegtown — play it, build it, script it</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5EBD7'/%3E%3Cpath d='M20 54c0-14 4-22 12-22s12 8 12 22z' fill='%235BA7C9'/%3E%3Ccircle cx='32' cy='22' r='12' fill='%23E0BF8E'/%3E%3Ccircle cx='28' cy='21' r='1.8' fill='%232B2A33'/%3E%3Ccircle cx='36' cy='21' r='1.8' fill='%232B2A33'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/ui/styles.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <script src="./vendor/fengari-web.js"></script>
+</head>
+<body class="mode-boot">
+
+  <!-- The 3D stage: one canvas shared by Play mode (full screen) and the Studio (left pane). -->
+  <div id="stage">
+    <canvas id="game-canvas" tabindex="0" aria-label="Game view"></canvas>
+    <div id="hud"></div>
+  </div>
+
+  <!-- Hub: the toy-shop shelf of game boxes. -->
+  <div id="hub" hidden></div>
+
+  <!-- Studio: the code editor panel (the game viewport is #stage, on the left). -->
+  <aside id="studio" hidden>
+    <header id="studio-header">
+      <div id="studio-toolbar"></div>
+      <!--
+        AI PROMPT HOOK (optional, wired up by the coordinator):
+        mount a prompt box inside #studio-ai, then call
+          window.__pegtown.studio.setCode(lua, { run: true })   // replace the editor contents and run
+          window.__pegtown.studio.getCode()                      // read the current script
+      -->
+      <div id="studio-ai"></div>
+    </header>
+    <div id="studio-editor"></div>
+    <div id="studio-bottom"></div>
+  </aside>
+
+  <!-- Workbench, settings and other dialogs mount here. -->
+  <div id="overlays"></div>
+
+  <div id="boot" aria-live="polite">
+    <div class="boot-card">
+      <div class="boot-peg"><span></span></div>
+      <div class="boot-title">Pegtown</div>
+      <div class="boot-sub">setting out the blocks…</div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+  <!-- Optional "describe a game" box (coordinator-owned). It mounts itself into #studio-ai only when its helper is running. -->
+  <script type="module" src="./ai/prompt-box.js"></script>
+</body>
+</html>
